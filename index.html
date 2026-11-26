@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentaciones Docente · Catálogo por Materias</title>
+<style>
+:root{
+  --tinta:#0A1551;
+  --tinta-70:#424B78;
+  --tinta-45:#7882A8;
+  --fondo:#F7F8FC;
+  --blanco:#FFFFFF;
+  --linea:#E4E7F2;
+  --naranja:#FF6100;
+  --rosa:#FF2E93;
+  --violeta:#7A5AF8;
+  --azul:#0099FF;
+  --verde:#5DA300;
+  --grad:linear-gradient(112deg,#FF6100 0%,#FF2E93 52%,#7A5AF8 100%);
+  --grad-hero:radial-gradient(circle at 12% 18%,rgba(255,97,0,.22),transparent 42%),radial-gradient(circle at 88% 80%,rgba(122,90,248,.28),transparent 48%),linear-gradient(135deg,#091142 0%,#141B5E 55%,#1E1454 100%);
+  --fuente:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--fuente);background:var(--fondo);color:var(--tinta);-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+
+.hero{
+  background:var(--grad-hero);color:#fff;padding:44px 24px 52px;position:relative;overflow:hidden;
+}
+.hero-inner{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.brand{display:inline-flex;align-items:center;gap:11px;font-weight:750;font-size:16px;color:#E6EAFF}
+.brand-dot{
+  width:34px;height:34px;border-radius:11px;background:var(--grad);
+  display:grid;place-items:center;font-weight:800;color:#fff;box-shadow:0 8px 22px -6px rgba(255,97,0,.85);
+}
+.hero h1{margin:0;font-size:clamp(30px,4.2vw,46px);line-height:1.08;letter-spacing:-.03em;font-weight:800}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;max-width:680px;font-size:17px;line-height:1.5;color:#CFD6F8}
+
+.controls{
+  max-width:1120px;margin:-24px auto 26px;padding:0 24px;position:relative;z-index:2;
+}
+.control-bar{
+  background:var(--blanco);border:1px solid var(--linea);border-radius:20px;padding:14px 18px;
+  box-shadow:0 16px 40px -24px rgba(10,21,81,.35);
+  display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
+}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{
+  padding:8px 15px;border-radius:999px;border:1.5px solid var(--linea);background:#F8F9FD;
+  color:var(--tinta-70);font-size:14px;font-weight:720;cursor:pointer;transition:all .16s;
+}
+.pill:hover{border-color:#C6B8F8;color:var(--tinta)}
+.pill.active{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.search{
+  flex:1 1 240px;max-width:340px;position:relative;
+}
+.search input{
+  width:100%;padding:9px 14px 9px 36px;border-radius:12px;border:1.5px solid var(--linea);
+  font:inherit;font-size:14.5px;color:var(--tinta);background:#FAFBFD;outline:none;transition:border .15s;
+}
+.search input:focus{border-color:var(--violeta);background:#fff}
+.search::before{
+  content:"🔎";position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:13.5px;opacity:.65;pointer-events:none;
+}
+
+main{max-width:1120px;margin:0 auto 64px;padding:0 24px;display:flex;flex-direction:column;gap:34px}
+.materia-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-bottom:2px solid var(--linea);padding-bottom:10px;margin-bottom:18px;
+}
+.materia-head h2{margin:0;font-size:23px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.materia-count{font-size:13px;font-weight:750;padding:4px 11px;border-radius:999px;background:#EFEAFF;color:#5B3CE0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+.card{
+  background:var(--blanco);border:1.5px solid var(--linea);border-radius:22px;padding:22px 24px;
+  box-shadow:0 12px 30px -22px rgba(10,21,81,.32);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:13px;transition:transform .18s,box-shadow .18s,border-color .18s;
+}
+.card:hover{transform:translateY(-3px);border-color:#C9BCFA;box-shadow:0 22px 44px -24px rgba(10,21,81,.4)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--grad)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tag-mat{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#C24A00;background:#FFF1E8;padding:4px 10px;border-radius:999px}
+.slides-num{font-size:12.5px;font-weight:750;color:var(--tinta-45)}
+.card h3{margin:0;font-size:20px;line-height:1.22;font-weight:800;letter-spacing:-.015em}
+.card p{margin:0;font-size:14.5px;line-height:1.48;color:var(--tinta-70);flex:1}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:12px;font-weight:720;padding:3px 9px;border-radius:8px;background:#F2F4FB;color:#3A4578}
+.badge.hi{background:#EEF9E2;color:#3E6F00}
+.badge.v3d{background:#F1ECFF;color:#5335D4}
+.actions{display:flex;gap:9px;margin-top:4px}
+.btn-prim{
+  flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 16px;border-radius:13px;font-size:14.5px;font-weight:780;color:#fff;
+  background:var(--grad);box-shadow:0 10px 22px -12px rgba(255,46,147,.75);transition:filter .16s;
+}
+.btn-prim:hover{filter:brightness(1.06)}
+.btn-sec{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:11px 14px;border-radius:13px;font-size:14px;font-weight:750;color:var(--tinta);
+  background:#F3F5FC;border:1.5px solid var(--linea);transition:all .16s;
+}
+.btn-sec:hover{background:var(--tinta);border-color:var(--tinta);color:#fff}
+
+.empty{text-align:center;padding:48px 20px;color:var(--tinta-45);font-size:16px}
+footer{text-align:center;padding:18px 24px 36px;color:var(--tinta-45);font-size:13.5px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand"><span class="brand-dot">P</span> Presentaciones Docente</div>
+    <h1>Biblioteca de clases <span>interactivas 16:9</span></h1>
+    <p>Organizadas por materias. Haz clic en cualquier clase para abrirla directo en Chrome a pantalla completa (con modelos 3D 360°, animaciones vectoriales, zoom 400 %, quizzes y Modo Edición <strong>E</strong>), sin descargar nada.</p>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="control-bar">
+    <div class="pills" id="materia-pills"></div>
+    <div class="search">
+      <input type="search" id="buscador" placeholder="Buscar clase, tema o caso clínico…">
+    </div>
+  </div>
+</div>
+
+<main id="catalogo-root"></main>
+
+<footer>Presentaciones Docente · Abre directo en Chrome · Atajos dentro de cada clase: <code>← →</code> navegar · <code>F</code> pantalla completa · <code>E</code> editar · <code>N</code> notas docente · <code>O</code> mapa</footer>
+
+<script>
+const CATALOGO = [
+  {
+    materia: "Anatomía Humana",
+    icono: "🫀",
+    clases: [
+      {
+        titulo: "Cuello, Miembro Superior y Miembro Inferior",
+        desc: "Correlación anatomo-clínica completa: 3 modelos 3D giratorios 360° (Laringe/Tiroides, Cuello→Hombro→Brazo calibrado y Sistema Vascular), 4 láminas vectoriales fijas a 60 fps (Tabaquera, Mano, Fosa Poplítea y Pulsos/Compartimental + Doppler), zoom 100 %–400 % y 10 casos clínicos.",
+        laminas: "23 láminas",
+        html: "anatomia/clase-cuello-ms-mi-3d-editable.html",
+        pdf: "anatomia/clase-cuello-ms-mi-3d-editable.pdf",
+        badges: [["v3d","3D 360°"],["hi","Vectorial 60 fps"],["hi","Zoom 400% + ⛶"],["","Editable (E)"],["","10 casos + Flashcards"]]
+      },
+      {
+        titulo: "Anatomía Clínica: Tórax, Abdomen y Pelvis",
+        desc: "Corazón real 3D giratorio 360° con modo Rayos X, animación vectorial de conducción cardíaca con ECG en vivo, árbol bronquial, triángulo de Calot, pinza aortomesentérica, sistema porta, conducto inguinal y pelvis clínica.",
+        laminas: "23 láminas",
+        html: "anatomia/clase-anatomia-clinica-3d-editable.html",
+        pdf: "anatomia/clase-anatomia-clinica-3d-editable.pdf",
+        badges: [["v3d","Corazón 3D 360°"],["hi","Conducción + ECG"],["","Editable (E)"],["","Simuladores + Quiz"]]
+      }
+    ]
+  }
+];
+
+let filtroMateria = "Todas";
+let texto = "";
+
+const pillsEl = document.getElementById("materia-pills");
+const rootEl = document.getElementById("catalogo-root");
+const searchEl = document.getElementById("buscador");
+
+function renderPills(){
+  const materias = ["Todas", ...CATALOGO.map(m => m.materia)];
+  pillsEl.innerHTML = "";
+  materias.forEach(m => {
+    const b = document.createElement("button");
+    b.className = "pill" + (m === filtroMateria ? " active" : "");
+    b.textContent = m;
+    b.onclick = () => { filtroMateria = m; renderPills(); renderCatalogo(); };
+    pillsEl.appendChild(b);
+  });
+}
+
+function renderCatalogo(){
+  const q = texto.trim().toLowerCase();
+  rootEl.innerHTML = "";
+  let total = 0;
+
+  CATALOGO.forEach(grupo => {
+    if (filtroMateria !== "Todas" && grupo.materia !== filtroMateria) return;
+    const visibles = grupo.clases.filter(c =>
+      !q || (c.titulo + " " + c.desc + " " + grupo.materia + " " + c.badges.map(b=>b[1]).join(" ")).toLowerCase().includes(q)
+    );
+    if (!visibles.length) return;
+    total += visibles.length;
+
+    const sec = document.createElement("section");
+    sec.innerHTML = `
+      <div class="materia-head">
+        <h2><span>${grupo.icono}</span> ${grupo.materia}</h2>
+        <span class="materia-count">${visibles.length} ${visibles.length === 1 ? "clase" : "clases"}</span>
+      </div>
+      <div class="grid"></div>
+    `;
+    const grid = sec.querySelector(".grid");
+    visibles.forEach(c => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-top">
+          <span class="tag-mat">${grupo.materia}</span>
+          <span class="slides-num">${c.laminas}</span>
+        </div>
+        <h3>${c.titulo}</h3>
+        <p>${c.desc}</p>
+        <div class="badges">${c.badges.map(([cls, lbl]) => `<span class="badge ${cls}">${lbl}</span>`).join("")}</div>
+        <div class="actions">
+          <a class="btn-prim" href="${c.html}">▶ Abrir en Chrome</a>
+          ${c.pdf ? `<a class="btn-sec" href="${c.pdf}" target="_blank" rel="noopener">📄 PDF</a>` : ""}
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+    rootEl.appendChild(sec);
+  });
+
+  if (!total) {
+    rootEl.innerHTML = '<div class="empty">No se encontraron presentaciones con ese filtro.</div>';
+  }
+}
+
+searchEl.addEventListener("input", e => { texto = e.target.value; renderCatalogo(); });
+renderPills();
+renderCatalogo();
+</script>
+</body>
+</html>
